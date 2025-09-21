@@ -1,0 +1,22 @@
+﻿__pycache__/
+*.py[cod]
+*.pyo
+
+.venv/
+env/
+
+.env
+*.env
+
+# Runtime data artifacts
+/data/
+!data/.gitkeep
+!data/log/.gitkeep
+!data/database/.gitkeep
+!data/database/backups/.gitkeep
+
+*.log
+*.parquet
+
+# Notebook metadata
+notebooks/.ipynb_checkpoints/

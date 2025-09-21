@@ -1,0 +1,14 @@
+﻿# docker-compose.yml
+version: "3.8"
+services:
+  xrp_gmo_bot:
+    build: .
+    container_name: xrp_gmo_bot
+    restart: always
+    volumes:
+      - ./data/log:/app/data/log
+      - ./data/database:/app/data/database
+    environment:
+      - TZ=Asia/Tokyo
+    env_file:
+      - .env

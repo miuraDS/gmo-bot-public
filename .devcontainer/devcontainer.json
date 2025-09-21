@@ -1,0 +1,27 @@
+{
+    "name": "gmo-bot-dev",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "settings": {
+        "python.defaultInterpreterPath": "/workspaces/gmo_bot/.venv/bin/python"
+    },
+    "postCreateCommand": "uv venv .venv --python 3.12 && .venv/bin/uv pip install -r requirements.txt",
+    "remoteEnv": {
+        "PYTHONPATH": "/workspaces/gmo_bot/src"
+    },
+    "mounts": [
+        "source=${localWorkspaceFolder}/data,target=/workspaces/gmo_bot/data,type=bind,consistency=cached"
+    ],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "GitHub.copilot",
+                "GitHub.copilot-chat"
+            ]
+        }
+    }
+}
